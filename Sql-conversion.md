@@ -44,7 +44,7 @@ In SQL the JOIN statement is used to merge the results from two or more tables:
         JOIN Earnings ON Employees.ID = Earnings.EmployeeID
 In PyDataTable, there is a join method which will perform a similar task.  First parameter is the next table to join, second parameter is the join parameters which is a dict of <field in first> to <field in second> 
     >>> print Employees.join(
-    ...    Earnings, {'ID': 'EmployeeID'}
+    ...        Earnings, {'ID': 'EmployeeID'}
     ...    ) / ('FirstName', 'LastName', 'Date', 'Earnings')
 
 _yes it is restricted to column names - computed join parameters need to be added as extra columns on one or the other table, or worked out in a subsequent call to filter_
@@ -65,7 +65,7 @@ In PyDataTable, this is handled using the aggregate method, which takes the colu
 
 For the AggregateMethod class, you can use any of the classes in the AggregateMethods enum (generally take the original field in their constructor), or you can use your own callable which gets called on each bucket (another DataTable which contains the rows for a given group) and returns the result for that bucket.
 
-The SQL HAVING clause is merely an extra call to filter after call to aggregate:
+The SQL HAVING clause is merely an extra call to filter after call to aggregate: 
 In SQL:
     SELECT FirstName, LastName, SUM(Amount) AS TotalEarnings FROM Employees
         JOIN Earnings ON Employees.ID = Earnings.EmployeeID
