@@ -105,6 +105,6 @@ Indexed access
     >>> print table.hello[0]
     hi
 
-filtering (see above), and sorting (sorts table by content of this column)
+filtering (see above - can filter on single value, list of values, or using a filter method which operates on the values for that column), and sorting (sorts table by content of this column)
 
 _in datatable_alt, the DataColumn actually contains the data - rows are generated on-the-fly by taking the values for each DataColumn with the same index.  Otherwise the api's should be the same_
