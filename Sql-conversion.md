@@ -49,6 +49,9 @@ In PyDataTable, there is a join method which will perform a similar task.  First
 
 _yes it is restricted to column names - computed join parameters need to be added as extra columns on one or the other table, or worked out in a subsequent call to filter_
 
+By default PyDataTable does a Left outer join (that is, rows in the first which don't have matching rows in the second will have the new fields filled in with None).  Right and Left outer join behavior can be changed by setting the leftJoin and rightJoin parameters to True or False.
+
+You can also add a prefix to the columns joined from the second table by setting the otherFieldPrefix parameter - useful for joining tables which have some of the same column names.  On column name conflicts, the column in the first table is selected.
 ### Aggregation
 The SQL uses the GROUP BY statement to aggregate results, this also allows using aggregate methods to collect the results.
 For instance, say we want to sum up how much money each employee has made, we can write something like this:
