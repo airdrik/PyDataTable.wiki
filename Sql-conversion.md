@@ -33,7 +33,7 @@ In PyDataTable, you can use the distinct() method - this requires you to have fi
 LastNames = Employees / 'LastName'
 LastNames.distinct()
 ```
-Note that in PyDataTable, selecting a single column still returns a DataTable, not a DataColumn like Employees.LastName would (though you can get the same result by using: `print '\n'.join(set(Employees.LastName))` - but only because we are selecting a single column)
+Note that in PyDataTable, selecting a single column using this method returns a DataTable with one DataColumn, whereas Employees.LastName returns the DataColumn itself, which itself is also iterable and allows such things as: `set(Employees.LastName)` to get the distinct values for that column.
 ### WHERE
 The WHERE statement in SQL is used to filter the resulting rows from the result set.
 This can be replecated using the filter method.
