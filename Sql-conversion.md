@@ -76,11 +76,11 @@ SELECT FirstName, LastName, SUM(Amount) AS TotalEarnings FROM Employees
 ```
 In PyDataTable, this is handled using the aggregate method, which takes the columns for the Group By, and a dict of NewColumnName -\> AggregateMethod class
 ```python
-from datatable import AggregateMethods
+import datatable_aggregate
 Employees.join(
     Earnings, {'ID': 'EmployeeID'}
 ).aggregate(
-    ('FirstName', 'LastName'), {'TotalEarnings': AggregateMethods.Sum('Amount')}
+    ('FirstName', 'LastName'), {'TotalEarnings': datatable_aggregate.Sum('Amount')}
 )
 ```
 For the AggregateMethod class, you can use any of the classes in the AggregateMethods enum (generally take the original field in their constructor), or you can use your own callable which gets called on each bucket (another DataTable which contains the rows for a given group) and returns the result for that bucket.
@@ -98,7 +98,7 @@ In PyDataTable:
 Employees.join(
     Earnings, {'ID': 'EmployeeID'}
 ).aggregate(
-    ('FirstName', 'LastName'), {'TotalEarnings': AggregateMethods.Sum('Amount')}
+    ('FirstName', 'LastName'), {'TotalEarnings': datatable_aggregate.Sum('Amount')}
 ).TotalEarnings.filter(lambda te: te > 100000)
 ```
 _While you can just sit and chain these calls together to make big long statements, some of these calls can take some time to compute and there is no caching, so if you expect to reuse some of the intermediate results, cache them yourself in a local variable.
