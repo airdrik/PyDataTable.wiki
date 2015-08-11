@@ -63,7 +63,7 @@ Employees.join(
 ```
 _yes it is restricted to column names - computed join parameters need to be added as extra columns on one or the other table, or worked out in a subsequent call to filter_
 
-By default PyDataTable does a Left outer join (that is, rows in the first which don't have matching rows in the second will have the new fields filled in with None).  Right and Left outer join behavior can be changed by setting the leftJoin and rightJoin parameters to True or False.
+By default PyDataTable does a Left outer join (that is, rows in the first which don't have matching rows in the second will have the new fields filled in with None).  Other join types can be selected by setting the joinType parameter to one of the datatable_util.JoinType enum values.
 
 You can also add a prefix to the columns joined from the second table by setting the otherFieldPrefix parameter - useful for joining tables which have some of the same column names.  On column name conflicts, the column in the first table is selected.
 ### Aggregation
@@ -83,7 +83,7 @@ Employees.join(
     ('FirstName', 'LastName'), {'TotalEarnings': datatable_aggregate.Sum('Amount')}
 )
 ```
-For the AggregateMethod class, you can use any of the classes in the AggregateMethods enum (generally take the original field in their constructor), or you can use your own callable which gets called on each bucket (another DataTable which contains the rows for a given group) and returns the result for that bucket.
+Aggregate methods are subclasses of the datatable_aggregate.AggregateMethod class, most of which are implemented for you in datatable_aggregate.
 
 The SQL HAVING clause is merely an extra call to filter after call to aggregate: 
 In SQL:
