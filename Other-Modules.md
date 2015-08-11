@@ -15,21 +15,16 @@ Expected differences can be excluded by using the checkRemove method
 ## datatable_parsers
 Module containing various ways to get a DataTable from different formats.
 
-Parsers include csv, fixed-width text (provided column information in a particular format), XML (in the format created by the datatable_util.XML generator), and pysql cursor.
+Parsers include csv, fixed-width text (provided column information in a particular format), XML (in the format created by the datatable_util.XML generator), HTML table, and DB-API 2 cursor.
 
 ## datatable_util
-Contains a few other useful bits and pieces, including output formatters (csv, xml, fixed-width) and column filters
+Contains a few other useful bits and pieces, including AttributeDict, output formatters (csv, xml, fixed-width) and column filters
+
+## datatable_stream
+Adds streaming capabilities to DataTable, inspired by Java 8 and reactive stream processing, where you build up a pipeline of operations to be performed on the data, but no processing is done until a terminal operation is performed (get the nth item, collect the results in a list, get the total, get the weighted average, etc.)
 
 ## hierarchies
-Contains methods and classes for dealing with data in a hierarchical fashion.  
+An alternative hierarchical representation of data, essentially an indexed DataTable.  You can acquire a Hierarchy using DataTable.index.  From there you can still iterate over the rows, but the primary access method is focused on traversing the hierarchy in the order of the keys specified.
 
-## myxml
-A home-brewed xml parser with aims to be pythonic, faithful, flexible and simple.
-
-myxml aims to maintain complete fidelity to the original document, including all whitespace which other xml parsers tend to discard.  It also provides a number of useful features for simple navigation through the elements of the document, including xpath-like searching (why use XPath when you can use functional filtering).
-
-The main differences from amara(.bindery) (other than representation) include:
-
-* attributes are accessed via bracket-access rather than dot-access (there is no conflict if an attribute and a child node have the same name).
-
-* find method (as well as other methods provided in XmlNodeList like withChildNode, withAttribute, etc) replaces the need to do xpath searching.
+## hierarchy_aggregate
+Aggregation methods for use by Hierarchy.aggregate.
