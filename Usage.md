@@ -9,7 +9,23 @@ Sample code for parsing a CSV file:
 ...     reader = csv.DictReader(f)
 ...     table = DataTable(reader)
 ```
-_I can provide a Python DB-API or QtSql adaptor module - I currently have implementations for both, though they are pretty straight-forward to set up_
+
+datatable_parsers provides several parsers for different sources of data such as csv, fixed-width, Xml, Html and DB-API 2 cursors:
+```python
+>>> # parse csv data
+>>> from datatable_parsers import parseCsv, fromHtmlTable, fromCursor
+>>> with open('myData.csv') as f:
+...     table = parseCsv(f)
+... 
+>>> # parse tables out of html
+>>> rq = requests.get('http://url/with/html/table/data')
+>>> table = fromHtmlTable(rq.text)
+>>>
+>>> # create DataTable from sql cursor
+>>> cursor = conn.exec('select * from table')
+>>> table = fromCursor(cursor)
+>>>
+```
 
 ## Viewing the data
 The default representation of a DataTable object displays the number of rows in the table and the column headers:
@@ -20,9 +36,9 @@ Rows:2
 Headers:
 ['hello', 'world']
 ```
-To print the content, just print (prints using fixed-width format - columns alligned using spaces):
+To print the content, just print (prints using fixed-width format - columns aligned using spaces):
 ```python
->>> print table
+>>> print(table)
 hello world
 hi    ya'll
 good  day
@@ -32,55 +48,59 @@ the DataTable class defines many ways of manipulating the data in the table.
 You can iterate over the content of the table
 ```python
 >>> for row in table:
-...     print row
+...     print(row)
 {'world': "ya'll", 'hello': 'hi'}
 {'world': 'day', 'hello': 'good'}
 ```
 you can filter the content (either by the content of a single column, or by the content of an entire row)
 ```python
->>> print table.filter(lambda row: row['hello'] == 'hi') # DataTable.filter takes a method which takes a dict and returns if the dict should be included
+>>> print(table.filter(lambda row: row['hello'] == 'hi'))
 hello world
 hi    ya'll
->>> print table.column('hello').filter('hi') #same as above.  You can also access columns using table.<column_name>, e.g. table.hello. ...
+>>> print(table.column('hello').filter('hi'))
+hello world
+hi    ya'll
+>>> print(table.hello.filter('hi'))
 hello world
 hi    ya'll
 ```
 you can add columns
 ```python
->>> print table & {'today': 'March 11, 2011'} #keys are new headers, values are what gets added to each row
+>>> print(table.extend({'today': 'March 11, 2011'})) # operator: &
 hello today          world
 hi    March 11, 2011 ya'll
 good  March 11, 2011 day
 
 >>> # headers are automatically sorted
+>>> # keys are new headers, values are what gets added to each row
 >>> # values may be methods which take a row and return the new column value
->>> print table & {'badGreeting': lambda row: row['world'] == "ya'll"}
-badGreeting hello world
+>>> print(table & {'oddGreeting': lambda row: row['world'] == "ya'll"})
+oddGreeting hello world
 True        hi    ya'll
 False       good  day
 ```
 remove columns
 ```python
->>> print table ^ 'world' #use xor to exclude columns 
+>>> print(table.exclude('world')) # operator: ^
 hello
 hi
 good
     
->>> print table / 'world' #use divide to select columns
+>>> print(table.project('world') # operator: /
 world
 ya'll
 day
 
 >>> # can use a single string or list of strings to select columns by name
 >>> # or a method which takes a DataColumn and returns if it should be included/excluded
->>> print table / (lambda c: 'day' in c)
+>>> print(table / (lambda c: 'day' in c))
 world
 ya'll
 day
 ```
 add rows
 ```python
->>> print table + {'hello':'ola', 'world':'amigo}
+>>> print(table.append({'hello':'ola', 'world':'amigo})) # operator: +
 hello world
 hi    ya'll
 good  day
@@ -90,7 +110,7 @@ ola   amigo
 ```
 or remove rows
 ```python
->>> print table - {'hello':'hi', 'world':"ya'll"}
+>>> print(table.remove({'hello':'hi', 'world':"ya'll"})) # operator: -
 hello world
 good  day
 ```
@@ -98,7 +118,7 @@ You can also access rows using standard list indexing
 ```python
 >>> table[0]
 {'hello':'hi', 'world':"ya'll"}
->>> print table[:1] #slices return DataTable objects
+>>> print(table[:1]) #slices return DataTable objects
 hello world
 hi    ya'll
 ```
@@ -107,21 +127,21 @@ When you use "table.<column_name>", you get a DataColumn object.  This is mainly
 It supports iterating
 ```python
 >>> for greet in table.hello:
-...     print greet
+...     print(greet)
 hi
 good
 ```
 Indexed access
 ```python
->>> print table.hello[0]
+>>> print(table.hello[0])
 hi
 ```
 and filtering (including filter by single value, by list of values or by filter function)
 ```python
->>> print table.hello.filter('hi')
+>>> print(table.hello.filter('hi'))
 hello world
 hi    ya'll
->>>print table.world.filter(lambda w: "'" not in w)
+>>>print(table.world.filter(lambda w: "'" not in w))
 hello world
 good  day
 ```
