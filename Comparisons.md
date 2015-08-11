@@ -19,3 +19,6 @@ PyTables is very similar in structure and could be used as a possible back-end, 
 * PyTables' representation of a table is mainly a proxy to the underlying table data which allows the table size to grow beyond the bounds of the computer's memory, changes made to the tables are reflected in the file on disk.  PyDataTable is (currently) in-memory only, which increases the amount of flexibility of the in-memory object, while changes made in the table in memory are not reflected in the table on disk.  
 
 * PyDataTable is intended more for (interactive) manipulating the content of the table in memory, and focuses on ease of analysing the data for patterns.
+
+## Pandas
+Pandas, in particular pandas' DataFrame actually fits the space that PyDataTable was intended to fill very well.  I haven't explored pandas much, mostly because PyDataTable fills my needs and is familiar/comfortable for me.  As a result, I can't say if there is anything which PyDataTable offers above what you get with Pandas, or vice-versa.  
